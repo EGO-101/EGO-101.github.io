@@ -23,6 +23,12 @@
     const related = PROJECTS.filter((x) => x.id !== p.id)
       .sort((a, b) => (b.cat === p.cat) - (a.cat === p.cat)).slice(0, 3);
     const idx = PROJECTS.indexOf(p) + 1;
+    const host = (u) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    const ext = 'target="_blank" rel="noopener noreferrer"';
+    const links = `<div class="wlinks">
+      ${p.url ? `<a class="btn" href="${esc(p.url)}" ${ext}><span>${t("wiki.visit")}</span><b>↗</b></a>` : `<span class="wlinks__off mono">${t("wiki.offline")}</span>`}
+      ${p.repo ? `<a class="btn btn--ghost" href="${esc(p.repo)}" ${ext}><span>${t("wiki.code")}</span><b>↗</b></a>` : ""}
+    </div>`;
 
     page.innerHTML = `
       <div class="crumbs mono wfade"><a href="index.html">IQ</a><span>/</span><a href="index.html#work">${t("nav.work")}</a><span>/</span><span>${esc(t("cat." + p.cat))}</span></div>
@@ -31,6 +37,7 @@
       <div class="wgrid">
         <article class="warticle wfade">
           <p class="lead">${esc(p.summary[lang]).replace(esc(p.title), `<b>${esc(p.title)}</b>`)}</p>
+          ${links}
           <nav class="toc"><b>${t("wiki.toc")}</b>
             ${sections.map(([k, h], i) => `<a href="#${k}"><span>${i + 1}</span>${h}</a>`).join("")}
           </nav>
@@ -54,6 +61,8 @@
           <table>
             <tr><th>${t("wiki.type")}</th><td>${esc(t("cat." + p.cat))}</td></tr>
             <tr><th>${t("wiki.author")}</th><td><a href="index.html">${esc(PROFILE.name)}</a></td></tr>
+            <tr><th>${t("wiki.site")}</th><td>${p.url ? `<a href="${esc(p.url)}" ${ext}>${esc(host(p.url))} ↗</a>` : `<span class="muted">${t("wiki.soon")}</span>`}</td></tr>
+            ${p.repo ? `<tr><th>${t("wiki.repo")}</th><td><a href="${esc(p.repo)}" ${ext}>GitHub ↗</a></td></tr>` : ""}
             <tr><th>${t("wiki.year")}</th><td>${p.year}</td></tr>
             <tr><th>${t("wiki.status")}</th><td>${esc(p.status[lang])}</td></tr>
             <tr><th>${t("wiki.platform")}</th><td>${esc(p.platform)}</td></tr>

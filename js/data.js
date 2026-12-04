@@ -49,6 +49,7 @@ window.I18N = {
     "wiki.type": "Turi", "wiki.status": "Holati", "wiki.year": "Yil", "wiki.platform": "Platforma", "wiki.stack": "Texnologiyalar", "wiki.author": "Muallif", "wiki.langs": "Interfeys tili",
     "wiki.techNote": "Loyihada quyidagi texnologiyalar va vositalar ishlatilgan:",
     "wiki.notfound": "Bunday loyiha topilmadi.",
+    "wiki.site": "Sayt", "wiki.visit": "Saytni ochish", "wiki.repo": "Manba kodi", "wiki.code": "GitHub'da ko'rish", "wiki.soon": "Tez orada", "wiki.offline": "Sayt hali internetga joylanmagan — loyiha oflayn ishlaydi.",
     "wiki.disclaimer": "Ushbu maqolada loyiha umumiy tavsif bilan berilgan. Batafsil ma'lumot uchun muallifga murojaat qiling."
   },
   ru: {
@@ -86,6 +87,7 @@ window.I18N = {
     "wiki.type": "Тип", "wiki.status": "Статус", "wiki.year": "Год", "wiki.platform": "Платформа", "wiki.stack": "Технологии", "wiki.author": "Автор", "wiki.langs": "Язык интерфейса",
     "wiki.techNote": "В проекте использованы следующие технологии и инструменты:",
     "wiki.notfound": "Проект не найден.",
+    "wiki.site": "Сайт", "wiki.visit": "Открыть сайт", "wiki.repo": "Исходный код", "wiki.code": "Смотреть на GitHub", "wiki.soon": "Скоро", "wiki.offline": "Сайт пока не опубликован — проект работает офлайн.",
     "wiki.disclaimer": "Проект описан в общих чертах. За подробностями обращайтесь к автору."
   },
   en: {
@@ -123,6 +125,7 @@ window.I18N = {
     "wiki.type": "Type", "wiki.status": "Status", "wiki.year": "Year", "wiki.platform": "Platform", "wiki.stack": "Stack", "wiki.author": "Author", "wiki.langs": "UI language",
     "wiki.techNote": "The project uses the following technologies and tools:",
     "wiki.notfound": "Project not found.",
+    "wiki.site": "Website", "wiki.visit": "Open website", "wiki.repo": "Source code", "wiki.code": "View on GitHub", "wiki.soon": "Coming soon", "wiki.offline": "Not published online yet — the project runs offline.",
     "wiki.disclaimer": "This article describes the project in general terms. Contact the author for details."
   }
 };
@@ -186,6 +189,7 @@ window.PROJECTS = [
     id: "smart-muloqot", title: "SMART MULOQOT", cat: "platform", year: "2026", color: "#3dffa8",
     stack: ["Python", "LLM · Llama 3.1 8B", "Speech-to-Text", "TTS", "Docker", "Caddy"],
     platform: "Web · Windows (offline)", langs: "UZ",
+    url: "", repo: "https://github.com/EGO-101/SMART_MULOQOT",
     status: { uz: "Tayyor", ru: "Готов", en: "Released" },
     tagline: { uz: "Oflayn AI asosidagi so'roq simulyatori", ru: "Симулятор допроса на офлайн-ИИ", en: "Offline AI-powered interview simulator" },
     summary: {
@@ -213,6 +217,7 @@ window.PROJECTS = [
     id: "manga-tarjimon", title: "Manga Tarjimon UZ", cat: "platform", year: "2026", color: "#ff4fd8",
     stack: ["Python", "Computer Vision", "Google Gemini", "Docker", "Hugging Face"],
     platform: "Web", langs: "UZ",
+    url: "", repo: "https://github.com/EGO-101/manga-tarjimon-uz",
     status: { uz: "Tayyor", ru: "Готов", en: "Released" },
     tagline: { uz: "Manga va manhwani o'zbek tiliga avtomatik tarjima qiluvchi AI", ru: "ИИ-переводчик манги и манхвы на узбекский", en: "AI that translates manga and manhwa into Uzbek" },
     summary: {
@@ -268,6 +273,7 @@ window.PROJECTS = [
     stack: ["TypeScript", "Node.js", "Colyseus", "WebSocket", "Three.js", "i18n"],
     platform: "LAN · Windows", langs: "UZ · ЎЗ · RU · EN",
     status: { uz: "v3.0", ru: "v3.0", en: "v3.0" },
+    url: "", repo: "https://github.com/EGO-101/toshkent-zulmatdagi-qalqon",
     tagline: { uz: "Ko'p o'yinchili shtab-taktik simulyator", ru: "Многопользовательский штабной симулятор", en: "Multiplayer command-staff simulator" },
     summary: {
       uz: "Katta shaharda kommunal-energetika tizimi to'liq ishdan chiqqan vaziyatda boshqaruv qarorlarini mashq qilish uchun yaratilgan 5+1 kishilik ko'p o'yinchili simulyator. U lokal tarmoqda internetsiz ishlaydi.",
@@ -295,6 +301,7 @@ window.PROJECTS = [
     stack: ["JavaScript", "Three.js", "OpenStreetMap", "GLTF / GLB", "WebGL post-processing"],
     platform: "Web (offline)", langs: "UZ",
     status: { uz: "3-tahrir", ru: "3-я редакция", en: "3rd edition" },
+    url: "https://ego-101.github.io/m39-simulyator/", repo: "https://github.com/EGO-101/m39-simulyator",
     tagline: { uz: "Haqiqiy xaritadagi 3D taktik trenajyor", ru: "3D-тактический тренажёр на реальной карте", en: "3D tactical trainer on a real-world map" },
     summary: {
       uz: "Avtomobil yo'lidagi vaziyatni boshqarishni o'rgatadigan 3D taktik trenajyor. Hudud OpenStreetMap ma'lumotlari asosida haqiqiy binolar, yo'llar va landshaft bilan qayta yaratilgan.",
@@ -348,6 +355,7 @@ window.PROJECTS = [
     id: "humo-arena", title: "Humo Arena", cat: "sim", year: "2026", color: "#ffe14d",
     stack: ["HTML", "JavaScript", "Three.js", "OrbitControls", "ElevenLabs", "AI video"],
     platform: "Web (offline)", langs: "ЎЗ",
+    url: "https://ego-101.github.io/humo-arena/", repo: "https://github.com/EGO-101/humo-arena",
     status: { uz: "Ishlab chiqilmoqda", ru: "В разработке", en: "In development" },
     tagline: { uz: "Yopiq arenada olomon xavfsizligi bo'yicha trenajyor", ru: "Тренажёр безопасности толпы на крытой арене", en: "Crowd safety trainer for an indoor arena" },
     summary: {
