@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qobilov Izzatillo — AI muhandis · Kiberxavfsizlik · Web</title>
+<meta name="description" content="Qobilov Izzatillo — AI muhandis, kiberxavfsizlik mutaxassisi va web dasturchi. Portfolio, loyihalar va aloqa.">
+<meta name="theme-color" content="#060708">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060708'/%3E%3Ctext x='50%25' y='56%25' font-family='Arial Black' font-size='26' fill='%232ff3ff' text-anchor='middle' dominant-baseline='middle'%3EIQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Manrope:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="is-loading">
+
+<!-- Preloader -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <div class="loader__count"><span id="loaderNum">0</span><small>%</small></div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <div class="loader__label mono"><span data-i18n="loader">Yuklanmoqda</span> · IQ/2026</div>
+  </div>
+</div>
+
+<canvas id="webgl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span><span class="cursor__label" id="cursorLabel"></span></div>
+
+<!-- Navigatsiya -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo magnetic" aria-label="Bosh sahifa"><span>IQ</span><em>/</em>EGO</a>
+  <nav class="nav__links">
+    <a href="#about" data-i18n="nav.about">Men haqimda</a>
+    <a href="#skills" data-i18n="nav.skills">Ko'nikmalar</a>
+    <a href="#work" data-i18n="nav.work">Loyihalar</a>
+    <a href="#contact" data-i18n="nav.contact">Aloqa</a>
+  </nav>
+  <div class="nav__lang" role="group" aria-label="Til">
+    <button data-lang="uz">UZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button>
+  </div>
+  <button class="nav__burger" id="burger" aria-label="Menyu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu">
+  <a href="#about" data-i18n="nav.about">Men haqimda</a>
+  <a href="#skills" data-i18n="nav.skills">Ko'nikmalar</a>
+  <a href="#work" data-i18n="nav.work">Loyihalar</a>
+  <a href="#contact" data-i18n="nav.contact">Aloqa</a>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__kicker mono"><span class="dot"></span><span data-i18n="hero.kicker">Portfolio · 2026</span></div>
+    <h1 class="hero__title" aria-label="Qobilov Izzatillo">
+      <span class="line"><span class="split" data-split>IZZATILLO</span></span>
+      <span class="line line--outline"><span class="split" data-split>QOBILOV</span></span>
+    </h1>
+    <div class="hero__bottom">
+      <div class="hero__roles">
+        <span class="mono">&gt;_</span>
+        <span class="roles" id="roles"></span><span class="caret"></span>
+      </div>
+      <p class="hero__lead" data-i18n="hero.lead"></p>
+      <a href="#work" class="btn magnetic" data-cursor="↓"><span data-i18n="hero.cta">Loyihalarni ko'rish</span><b>→</b></a>
+    </div>
+    <div class="hero__scroll mono"><i></i><span data-i18n="hero.scroll">Pastga suring</span></div>
+    <div class="hero__coords mono">41.2995° N · 69.2401° E</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about section" id="about">
+    <div class="label mono" data-i18n="about.label">01 — Men haqimda</div>
+    <p class="about__big" id="aboutBig"></p>
+    <div class="about__cols">
+      <p data-i18n="about.p1" class="reveal"></p>
+      <p data-i18n="about.p2" class="reveal"></p>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b data-count="10">0</b><span data-i18n="stats.projects"></span></div>
+      <div class="stat reveal"><b data-count="5">0</b><span data-i18n="stats.sims"></span></div>
+      <div class="stat reveal"><b data-count="3">0</b><span data-i18n="stats.langs"></span></div>
+      <div class="stat reveal"><b data-count="100" data-suffix="%">0</b><span data-i18n="stats.offline"></span></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills section" id="skills">
+    <div class="label mono" data-i18n="skills.label">02 — Ko'nikmalar</div>
+    <h2 class="h2 split-words" data-i18n="skills.title"></h2>
+    <div class="skills__grid">
+      <article class="card tilt reveal">
+        <div class="card__num mono">/01</div>
+        <svg class="card__icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="6"/><circle cx="8" cy="10" r="3"/><circle cx="40" cy="10" r="3"/><circle cx="8" cy="38" r="3"/><circle cx="40" cy="38" r="3"/><path d="M10.5 12 19.5 20M37.5 12 28.5 20M10.5 36 19.5 28M37.5 36 28.5 28"/></svg>
+        <h3 data-i18n="skills.ai.t"></h3><p data-i18n="skills.ai.d"></p>
+        <div class="tags"><span>LLM</span><span>Gemini</span><span>Llama</span><span>TTS / STT</span><span>CV</span></div>
+      </article>
+      <article class="card tilt reveal">
+        <div class="card__num mono">/02</div>
+        <svg class="card__icon" viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="m17 24 5 5 9-10"/></svg>
+        <h3 data-i18n="skills.sec.t"></h3><p data-i18n="skills.sec.d"></p>
+        <div class="tags"><span>APK</span><span>OSINT</span><span>Anti-fraud</span><span>RBAC</span></div>
+      </article>
+      <article class="card tilt reveal">
+        <div class="card__num mono">/03</div>
+        <svg class="card__icon" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="4"/><path d="M4 16h40M18 26l-5 4 5 4M30 26l5 4-5 4M26 24l-4 12"/></svg>
+        <h3 data-i18n="skills.web.t"></h3><p data-i18n="skills.web.d"></p>
+        <div class="tags"><span>Django</span><span>Node.js</span><span>Three.js</span><span>WebSocket</span></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee">
+      <span>Python</span><i>✦</i><span>Django</span><i>✦</i><span>AI</span><i>✦</i><span>LLM</span><i>✦</i><span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Three.js</span><i>✦</i><span>Cybersecurity</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="work section" id="work">
+    <div class="work__head">
+      <div>
+        <div class="label mono" data-i18n="work.label">03 — Tanlangan ishlar</div>
+        <h2 class="h2"><span data-i18n="work.title">Loyihalar</span> <sup class="mono" id="workCount">10</sup></h2>
+      </div>
+      <div class="filters" role="tablist">
+        <button class="is-active" data-filter="all" data-i18n="work.all">Barchasi</button>
+        <button data-filter="platform" data-i18n="work.platform">Platformalar</button>
+        <button data-filter="sim" data-i18n="work.sim">Simulyatorlar</button>
+      </div>
+    </div>
+    <ul class="projects" id="projects"></ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact section" id="contact">
+    <div class="label mono" data-i18n="contact.label">04 — Aloqa</div>
+    <h2 class="contact__title"><a href="https://t.me/EGO_1_0_1" target="_blank" rel="noopener" class="split-words" data-cursor="TG" data-i18n="contact.title"></a></h2>
+    <p class="contact__sub" data-i18n="contact.sub"></p>
+    <div class="socials" id="socials"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="mono">© <span id="year">2026</span> Qobilov Izzatillo. <span data-i18n="footer.rights"></span></div>
+  <div class="mono"><span data-i18n="footer.local"></span> · <span id="clock">--:--</span></div>
+  <a href="#top" class="mono footer__top magnetic" data-i18n="footer.top">Yuqoriga</a>
+</footer>
+
+<!-- Loyiha ko'rinishi (kursor ortidan) -->
+<div class="preview" id="preview" aria-hidden="true"><div class="preview__inner" id="previewInner"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script type="module" src="js/scene.js"></script>
+</body>
+</html>

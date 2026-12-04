@@ -1,0 +1,73 @@
+/* Wiki sahifalari — Wikipedia tuzilishi, portfolio mavzusida */
+body.wiki, body.wiki a, body.wiki button { cursor: auto; }
+body.wiki a, body.wiki button { cursor: pointer; }
+
+.wiki-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.wiki-bg i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .22; animation: float 18s ease-in-out infinite alternate; }
+.wiki-bg i:nth-child(1) { width: 520px; height: 520px; background: var(--c, var(--neon)); top: -160px; right: -120px; }
+.wiki-bg i:nth-child(2) { width: 420px; height: 420px; background: var(--titan); bottom: -160px; left: -140px; animation-delay: -6s; }
+.wiki-bg i:nth-child(3) { width: 300px; height: 300px; background: var(--neon-2); top: 40%; left: 45%; opacity: .1; animation-delay: -12s; }
+@keyframes float { to { transform: translate(60px, 80px) scale(1.15); } }
+
+.wbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 16px var(--pad); background: rgba(6,7,8,.72); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.wbar__back { font-size: 14px; color: var(--silver-2); display: inline-flex; gap: 8px; transition: color .3s; }
+.wbar__back:hover { color: var(--neon); }
+.wbar__back span:first-child { transition: transform .4s var(--ease); }
+.wbar__back:hover span:first-child { transform: translateX(-4px); }
+
+.wpage { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 56px var(--pad) 120px; }
+.crumbs { color: var(--titan); margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+.crumbs a:hover { color: var(--neon); }
+.wtitle { font: 700 clamp(34px, 5.4vw, 72px)/1 var(--font-display); letter-spacing: -.03em; padding-bottom: 14px;
+  background: linear-gradient(180deg, #fff, #9aa3ad 70%, #59616a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wfrom { color: var(--titan); font-size: 14px; font-style: italic; border-bottom: 1px solid var(--line-2); padding-bottom: 14px; margin-bottom: 34px; }
+
+.wgrid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
+.warticle { font-size: 17px; line-height: 1.75; color: var(--silver); }
+.warticle .lead { font-size: 19px; color: #eef1f5; }
+.warticle .lead b { color: #fff; }
+.warticle h2 { font: 600 26px/1.2 var(--font-display); color: #fff; margin: 52px 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); display: flex; gap: 14px; align-items: baseline; scroll-margin-top: 90px; }
+.warticle h2 .n { font: 500 13px var(--font-mono); color: var(--c, var(--neon)); }
+.warticle p + p { margin-top: 14px; }
+.warticle ol, .warticle ul { padding-left: 0; list-style: none; display: grid; gap: 10px; }
+.warticle ol { counter-reset: s; }
+.warticle ol li { counter-increment: s; position: relative; padding: 14px 18px 14px 58px; border: 1px solid var(--line); border-radius: 14px; background: rgba(12,14,17,.55); }
+.warticle ol li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 18px; top: 15px; font: 500 13px var(--font-mono); color: var(--c, var(--neon)); }
+.warticle ul li { position: relative; padding-left: 26px; }
+.warticle ul li::before { content: ""; position: absolute; left: 4px; top: .72em; width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg); background: var(--c, var(--neon)); box-shadow: 0 0 10px var(--c, var(--neon)); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chips span { font: 500 12px var(--font-mono); padding: 7px 12px; border-radius: 99px; border: 1px solid var(--line-2); background: rgba(19,22,26,.7); }
+.note { margin-top: 48px; padding: 16px 20px; border-left: 2px solid var(--c, var(--neon)); background: rgba(19,22,26,.6); border-radius: 0 12px 12px 0; color: var(--silver-2); font-size: 14px; }
+
+.toc { display: inline-block; min-width: 260px; margin: 30px 0 6px; padding: 18px 22px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(12,14,17,.6); }
+.toc b { display: block; font: 600 14px var(--font-display); margin-bottom: 10px; color: #fff; }
+.toc a { display: flex; gap: 10px; font-size: 15px; color: var(--silver-2); padding: 3px 0; transition: color .3s; }
+.toc a span { font-family: var(--font-mono); font-size: 12px; color: var(--titan); padding-top: 2px; }
+.toc a:hover { color: var(--neon); }
+
+.infobox { position: sticky; top: 90px; border: 1px solid var(--line-2); border-radius: 18px; overflow: hidden; background: rgba(12,14,17,.75); backdrop-filter: blur(12px); font-size: 14px; }
+.infobox__head { padding: 14px 18px; text-align: center; font: 700 16px var(--font-display); color: #000; background: var(--c, var(--neon)); }
+.infobox__img { position: relative; height: 190px; }
+.infobox__img .pv { border-radius: 0; }
+.infobox__cap { text-align: center; color: var(--titan); font-size: 12px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+.infobox table { width: 100%; border-collapse: collapse; }
+.infobox th, .infobox td { text-align: left; vertical-align: top; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.infobox th { width: 40%; color: var(--titan); font-weight: 600; }
+.infobox td { color: var(--silver); }
+.infobox tr:last-child th, .infobox tr:last-child td { border-bottom: 0; }
+
+.seeall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 6px; }
+.seeall a { padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: rgba(12,14,17,.55); transition: border-color .3s, transform .4s var(--ease); display: block; }
+.seeall a:hover { border-color: var(--c2); transform: translateY(-4px); }
+.seeall a b { display: block; font: 600 15px var(--font-display); color: #fff; margin-bottom: 4px; }
+.seeall a small { color: var(--titan); font-size: 13px; line-height: 1.4; display: block; }
+
+.wfade { animation: wfade 1s var(--ease) both; }
+@keyframes wfade { from { opacity: 0; transform: translateY(24px); } }
+
+@media (max-width: 960px) {
+  .wgrid { grid-template-columns: 1fr; }
+  .infobox { position: relative; top: 0; order: -1; }
+  .seeall { grid-template-columns: 1fr; }
+}
